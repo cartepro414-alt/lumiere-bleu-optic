@@ -15,6 +15,7 @@
 <meta content="https://cartepro414-alt.github.io/lumiere-bleu-optic/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%23006bb6%27/%3E%3Ctext x=%2724%27 y=%2731%27 text-anchor=%27middle%27 fill=%27white%27 font-size=%2724%27%3ELB%3C/text%3E%3C/svg%3E" rel="icon"/><title>Lumière Bleu Optic — Opticienne Optométriste · Fès</title>
+<link rel="preload" as="image" href="assets/cover-mobile.webp" fetchpriority="high"/>
 <style>
     :root{
       --bg:#edf7ff;--bg2:#f7fbff;--surface:rgba(255,255,255,.78);--surface-strong:#fff;
@@ -843,6 +844,39 @@ html[data-theme="signature"] .section:not(.hero) > .section-head::before{content
 html[data-theme="signature"] .section:not(.hero) > .section-head .section-title{color:#013692!important;text-shadow:none!important;}
 html[data-theme="signature"] .section:not(.hero) > .section-head .section-desc{color:#183c76!important;text-shadow:none!important;}
 html[data-theme="signature"] .section:not(.hero) > .v10-motif{z-index:2!important;opacity:.72;}
+
+/* CartePro V10 Performance candidate — mobile rendering only, preserve Signature art. */
+@media (max-width: 767px) and (pointer: coarse) {
+  html[data-theme=signature] body{
+    background:#013692!important;
+    background-attachment:scroll!important;
+    isolation:isolate;
+  }
+  html[data-theme=signature] body::after{
+    content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
+    background:radial-gradient(ellipse 68% 22rem at 100% 4%,#f5f7fc 0%,#c0e4fa 22%,#4a94df 43%,transparent 83%),radial-gradient(ellipse 65% 30rem at 0% 48%,#eaf6ff 0%,#82bce9 25%,transparent 76%),linear-gradient(145deg,#013692 0%,#183c94 38%,#0f2c72 100%);
+    transform:translateZ(0);
+  }
+  html body .topbar-inner,html body .quick-dock-inner{
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  html.cp-perf-scrolling body .hero .hero-stage #logoHold,
+  html.cp-perf-scrolling body .hero .hero-stage .logo-rig,
+  html.cp-perf-scrolling body #logoHold :is(.v10-original-star,.v10-logo-specular,.v9-lens-glint),
+  html.cp-perf-scrolling body .section .v10-motif img,
+  html.cp-perf-scrolling body .ambient-optic img,
+  html.cp-perf-scrolling body .v9-card-reflection{
+    animation-play-state:paused!important;
+  }
+  html.cp-perf-lite body .v10-glass.v10-glass.v10-attention{
+    animation-name:cpPerfAttention!important;
+  }
+  @keyframes cpPerfAttention{
+    0%,100%{opacity:1}
+    45%{opacity:.92}
+    65%{opacity:1}
+  }
+}
 </style>
 <meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Lumière Bleu Optic — logo et façade" property="og:image:alt"/><meta content="https://cartepro414-alt.github.io/lumiere-bleu-optic/assets/share.jpg" name="twitter:image"/></head>
 <body>
@@ -877,7 +911,7 @@ html[data-theme="signature"] .section:not(.hero) > .v10-motif{z-index:2!importan
 <header class="topbar">
 <div class="topbar-inner v10-header">
 <div class="brand-hold" hidden="" id="brandHold">
-<span aria-hidden="true" class="brand-stamp"><img alt="" data-cloud-asset="logo" decoding="async" height="44" src="assets/logo-seal.webp" width="44"/></span><span class="brand-name ltr" data-brand-name="">LUMIÈRE BLEU OPTIC</span>
+<span aria-hidden="true" class="brand-stamp"><img alt="" data-cloud-asset="logo" decoding="async" height="44" loading="lazy" fetchpriority="low" src="assets/logo-seal.webp" width="44"/></span><span class="brand-name ltr" data-brand-name="">LUMIÈRE BLEU OPTIC</span>
 </div>
 <div class="toolbar v10-panel" hidden="" id="v10Panel">
 <select data-label="Languages" id="compactLang"><option value="ar">عربي</option><option value="fr">FR</option><option value="en">EN</option></select><div class="tool-group languages" data-label="Languages" role="group">
@@ -896,7 +930,7 @@ html[data-theme="signature"] .section:not(.hero) > .v10-motif{z-index:2!importan
 <main class="page-shell" id="mainShell">
 <div aria-hidden="true" class="optical-field"></div>
 <section class="section hero" id="hero">
-<div class="hero-top"><div aria-hidden="true" class="gallery-cover"><img alt="" data-cloud-asset="cover-mobile" decoding="async" fetchpriority="high" id="galleryCover" src="assets/cover-mobile.webp"/><div class="cover-veil"></div><div class="optical-arc arc-a"></div><div class="optical-arc arc-b"></div></div>
+<div class="hero-top"><div aria-hidden="true" class="gallery-cover"><img alt="" data-cloud-asset="cover-mobile" decoding="async" fetchpriority="high" loading="eager" id="galleryCover" src="assets/cover-mobile.webp"/><div class="cover-veil"></div><div class="optical-arc arc-a"></div><div class="optical-arc arc-b"></div></div>
 <div class="hero-tabs" role="tablist">
 <button aria-selected="true" class="hero-tab is-active" data-stage="logo" role="tab" type="button"><svg class="icon"><use href="#i-spark"></use></svg><span data-i18n="stageLogo">اللوغو الحي</span></button>
 <button aria-selected="false" class="hero-tab" data-stage="card" role="tab" type="button"><svg class="icon"><use href="#i-contact"></use></svg><span data-i18n="stageCard">البطاقة 360°</span></button>
@@ -918,8 +952,8 @@ html[data-theme="signature"] .section:not(.hero) > .v10-motif{z-index:2!importan
 <div class="hero-stage card-stage" data-stage-view="card" hidden="" id="cardStage">
 <div class="card-viewport" id="cardViewport">
 <div class="card-rig" data-label="Business card 360 degrees" id="cardRig" tabindex="0">
-<article class="visit-card card-front"><img alt="" class="nfc-art" data-i18n-alt="nfcrecto" decoding="async" src="assets/nfc-recto.webp"/></article>
-<article class="visit-card card-back"><img alt="" class="nfc-art" data-i18n-alt="nfcverso" decoding="async" src="assets/nfc-verso.webp"/><div hidden="" id="cardQr"></div></article>
+<article class="visit-card card-front"><img alt="" class="nfc-art" data-i18n-alt="nfcrecto" decoding="async" loading="lazy" fetchpriority="low" src="assets/nfc-recto.webp"/></article>
+<article class="visit-card card-back"><img alt="" class="nfc-art" data-i18n-alt="nfcverso" decoding="async" loading="lazy" fetchpriority="low" src="assets/nfc-verso.webp"/><div hidden="" id="cardQr"></div></article>
 </div>
 </div>
 <p class="card-hint" data-i18n="nfcHint">اسحب البطاقة أو استعمل الزر لقلب الوجه والظهر. رمز QR يُحمّل عند فتح البطاقة.</p>
@@ -1643,5 +1677,24 @@ html[data-theme="signature"] .section:not(.hero) > .v10-motif{z-index:2!importan
     init();bindV5();bindV6();bindV7();bindV10();refreshCloud();
   })();
   </script>
-<div aria-hidden="true" id="v10OpticTransition"><div class="v10-sweep"></div><img alt="" class="v10-transition-lens" decoding="async" src="assets/contact-lens-button.webp"/></div></body>
+<div aria-hidden="true" id="v10OpticTransition"><div class="v10-sweep"></div><img alt="" class="v10-transition-lens" decoding="async" src="assets/contact-lens-button.webp"/></div>
+<script>
+/* Adaptive render budget: pause ambient animations only during active scrolling. */
+(function(){
+  var mobile=window.matchMedia("(max-width: 767px) and (pointer: coarse)");
+  if(!mobile.matches)return;
+  var root=document.documentElement, timer=0, scrolling=false;
+  var mem=navigator.deviceMemory, net=navigator.connection;
+  if((typeof mem==="number"&&mem<=4)||(net&&(net.saveData||/^(slow-2g|2g|3g)$/.test(net.effectiveType||""))))root.classList.add("cp-perf-lite");
+  window.addEventListener("scroll",function(){
+    if(!scrolling){scrolling=true;root.classList.add("cp-perf-scrolling");}
+    clearTimeout(timer);
+    timer=setTimeout(function(){scrolling=false;root.classList.remove("cp-perf-scrolling");},140);
+  },{passive:true});
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){clearTimeout(timer);scrolling=false;root.classList.remove("cp-perf-scrolling");}
+  });
+})();
+</script>
+</body>
 </html>
